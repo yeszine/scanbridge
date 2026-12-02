@@ -1,0 +1,28 @@
+# 构建产物
+build/
+.gradle/
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# 机器相关配置（每台机器自己生成，不要提交）
+local.properties
+
+# 签名材料：私钥与口令不入库
+keystore/
+keystore.properties
+*.jks
+*.keystore
+
+# 二进制产物：APK 与本地工具链不入库
+apk/
+*.apk
+tools/
+
+# 临时文件
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

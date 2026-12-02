@@ -1,0 +1,89 @@
+plugins {
+    id 'com.android.application'
+}
+
+// 签名口令从本机 keystore.properties 读取（该文件不入库，参考 keystore.properties.example）
+def keystorePropsFile = rootProject.file('keystore.properties')
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+
+// 广播 action / extra 与可选的目标包名从本机 local.properties 读取
+def localPropsFile = rootProject.file('local.properties')
+def localProps = new Properties()
+if (localPropsFile.exists()) {
+    localPropsFile.withInputStream { localProps.load(it) }
+}
+def scanAction = localProps.getProperty('scan.action', '').trim()
+if (!scanAction) {
+    scanAction = 'com.android.scanservice.scancontext'
+}
+def scanExtra = localProps.getProperty('scan.extra', '').trim()
+if (!scanExtra) {
+    scanExtra = 'Scan_context'
+}
+
+android {
+    namespace 'com.scanbridge.pda'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.scanbridge.pda'
+        minSdk 21
+        targetSdk 33
+        versionCode 31
+        versionName '4.4'
+
+        buildConfigField 'String', 'SCAN_ACTION', "\"${scanAction}\""
+        buildConfigField 'String', 'SCAN_EXTRA', "\"${scanExtra}\""
+        buildConfigField 'String', 'TARGET_PACKAGE',
+                "\"${localProps.getProperty('target.package', '').trim()}\""
+
+        ndk {
+            // 只保留手机常用的两个 ABI，去掉 x86/x86_64 可省约 11 MB
+            abiFilters 'arm64-v8a', 'armeabi-v7a'
+        }
+    }
+
+    signingConfigs {
+        rel {
+            if (keystorePropsFile.exists()) {
+                storeFile rootProject.file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keystorePropsFile.exists()) {
+                signingConfig signingConfigs.rel
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    packagingOptions {
+        resources {
+            excludes += ['META-INF/*.kotlin_module']
+        }
+    }
+}
+
+dependencies {
+    // 只保留 ML Kit。ZXing 管线已移除（ML Kit 在实测中更快更准）。
+    implementation 'com.google.mlkit:barcode-scanning:17.3.0'
+}
+

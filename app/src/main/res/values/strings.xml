@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">扫码输入桥</string>
+    <string name="title">扫码输入桥 · 摄像头扫码并广播</string>
+
+    <string name="btn_start_ball">开启悬浮球</string>
+    <string name="btn_stop_ball">关闭悬浮球</string>
+    <string name="btn_scan_now">立即扫码</string>
+    <string name="btn_overlay_perm">授予悬浮窗权限</string>
+
+    <string name="status_ready">状态：就绪</string>
+    <string name="hint_usage">用法：\n1. 授予相机 + 悬浮窗权限\n2. 开启悬浮球\n3. 打开接收方应用\n4. 点悬浮球 → 对准条码\n5. 扫到后自动广播，震动提示</string>
+    <string name="hint_target">广播 action / extra 可在构建配置中指定，默认使用系统扫码服务标准值</string>
+
+    <string name="toast_no_overlay">请先授予悬浮窗权限</string>
+
+    <string name="cb_auto_torch">低光自动补光</string>
+    <string name="hint_auto_torch">环境太暗时自动打开手电。标签反光时建议关闭。</string>
+
+    <string name="formats_title">识别码制（出现串码时改这里）</string>
+    <string name="formats_all">全部（兼容性最好，但可能把 EAN-13 误判成 EAN-8）</string>
+    <string name="formats_std">EAN-13 + Code128（推荐）</string>
+    <string name="formats_ean13">仅 EAN-13（13 位商品码，最严格）</string>
+    <string name="hint_formats">码制越少越准。只扫商品码请选"仅 EAN-13"。</string>
+
+    <string name="cb_ignore_rotation">忽略转屏（推荐）</string>
+    <string name="hint_ignore_rotation">勾选后扫码界面不再跟随手机旋转，避免倾斜时画面翻转、相机重启。整屏是否旋转由系统自动旋转和目标应用决定，本应用无法锁定。</string>
+
+    <string name="cb_strict">严格模式（防误码，稍慢）</string>
+    <string name="hint_strict">默认关闭：识别到一次就立即提交，最快。若发现偶发错码，勾上它改为「连读两次一致才提交」。</string>
+</resources>

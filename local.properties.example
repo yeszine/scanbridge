@@ -1,0 +1,14 @@
+# 复制本文件为 local.properties，然后填入本机配置。
+#
+# 注意：Windows 下反斜杠要转义成双反斜杠。
+# Android Studio 会自动生成这个文件；命令行构建需要手动创建。
+
+# Android SDK 的绝对路径
+sdk.dir=<Android SDK 绝对路径>
+
+# 可选：广播 action / extra 与目标包名
+# action / extra 留空时使用系统扫码服务的标准值
+# target.package 留空时不限定接收方
+# scan.action=<广播 action>
+# scan.extra=<条码 extra 键名>
+# target.package=<接收方应用包名>
